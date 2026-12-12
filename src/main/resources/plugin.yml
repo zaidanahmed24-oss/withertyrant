@@ -1,0 +1,39 @@
+name: WitherTyrantBoss
+version: '${version}'
+main: com.example.wardenrod.WardenRodPlugin
+api-version: '1.21'
+description: Dreadmaw - a three-phase, three-realm boss fight, plus single-use fishing rods.
+author: You
+
+commands:
+  witherboss:
+    description: Summon, configure and manage the boss.
+    usage: /witherboss help
+    aliases: [wtb, dreadmaw, tyrant, wardenboss]
+    permission: withertyrant.use
+
+  rods:
+    description: Open the fishing rods GUI, or open/give from console.
+    usage: |
+      /rods                          - open the GUI (players)
+      /rods open <player>            - open the GUI for a player
+      /rods give <player> <type>     - give a rod directly
+      types: kit, cart, wind, warden, army, nazdragon
+    aliases: [wardenrod, wrod, fishingrods]
+    permission: rods.use
+
+permissions:
+  withertyrant.use:
+    description: /witherboss help, status and leave.
+    default: true
+  withertyrant.admin:
+    description: Summon, settings, despawn, join, rebuild, reload - and building inside the realms.
+    default: op
+    children:
+      withertyrant.use: true
+  rods.use:
+    description: Use /rods and open the GUI.
+    default: op
+  rods.others:
+    description: Open the GUI for / give rods to other players.
+    default: op
